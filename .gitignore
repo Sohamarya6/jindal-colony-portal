@@ -1,0 +1,41 @@
+# build output and local tools
+target/
+.tools/
+backups/
+# database dumps: contain personal data and legacy passwords
+*.sql.backup
+colony_angul*.sql
+# secrets: real Tomcat context with the DB password, never committed
+.secrets/
+# noise
+.DS_Store
+*.log
+tests/screenshots/
+# stray old build output with the root DB password
+/WEB-INF/classes/
+
+# environment files, keys and certificates (only *.example files are committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.pfx
+!src/test/resources/saml-test.p12
+portal-mail.properties
+!deploy/portal-mail.properties.example
+
+# generated output, exports and local data
+*.war
+*.zip
+*.csv
+node_modules/
+tests/results-*.md
+tests/browser-results-*.md
+
+# IDE and tool folders
+.vscode/
+.idea/
+*.iml
+.claude/

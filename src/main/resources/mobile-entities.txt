@@ -1,0 +1,367 @@
+E	Accommodation	accommodation
+F	Accommodation	description	String	accommodation_description	-
+F	Accommodation	accommodationName	String	accommodation_name	-
+F	Accommodation	accommodationPkId	Integer	accommodation_pk_id	-
+F	Accommodation	isDeleted	int	is_deleted	-
+E	AccomRequest	accom_request
+F	AccomRequest	accomReqPkId	int	accom_req_pk_id	-
+F	AccomRequest	isDeleted	int	-	-
+F	AccomRequest	reason	String	reason	-
+F	AccomRequest	reqDate	String	req_date	-
+F	AccomRequest	reqBy	String	req_by	-
+F	AccomRequest	reqByName	String	-	(SELECT c.name FROM user c where c.user_id=req_by  limit 0,1)
+F	AccomRequest	shiftReqByMobile	String	-	(SELECT c.mobile FROM user c where c.user_id=req_by  limit 0,1)
+F	AccomRequest	status	int	status	-
+F	AccomRequest	nearByAddr	String	nearBy_addr	-
+F	AccomRequest	permanentAddr	String	permanent_addr	-
+F	AccomRequest	currentAddr	String	current_addr	-
+F	AccomRequest	maritalStatus	String	marital_status	-
+F	AccomRequest	noOfChildren	Integer	no_of_children	-
+F	AccomRequest	empCode	String	emp_code	-
+F	AccomRequest	employeeJoin	String	employee_join	-
+F	AccomRequest	locationTransferId	String	location_transfer_fk_id	-
+F	AccomRequest	typesOfQuater	String	types_of_quater	-
+F	AccomRequest	hodName	String	hod_name	-
+F	AccomRequest	designationId	String	designation_fk_id	-
+F	AccomRequest	statusName1	String	-	(SELECT id.common_constant_name  FROM common_constant id   where   id.common_constant_id=status limit 0,1)
+E	AccoSubAccoMap	acco_sub_acco_map
+F	AccoSubAccoMap	accoSubAccoMapPkId	int	acco_subacco_map_pk_id	-
+F	AccoSubAccoMap	accommodationFkId	String	accommodation_fk_id	-
+F	AccoSubAccoMap	subAccommodationFkId	String	sub_accommodation_fk_id	-
+E	Allotment	accommodation_allotment
+F	Allotment	allotmentPkId	Integer	allotment_pk_id	-
+F	Allotment	userFkId	Integer	user_fk_id	-
+F	Allotment	accommodationFkId	Integer	accommodation_fk_id	-
+F	Allotment	subAccommodationFkId	Integer	sub_accommodation_fk_id	-
+F	Allotment	towerFkId	Integer	tower_fk_id	-
+F	Allotment	floorFkId	Integer	floo_fk_id	-
+F	Allotment	flatFkId	Integer	flat_fk_id	-
+F	Allotment	bookedBy	Integer	booked_by	-
+F	Allotment	floor	String	emp_code	(SELECT id.floor_name  FROM floor id   where   id.floor_pk_id=floo_fk_id limit 0,1)
+F	Allotment	tower	String	-	(SELECT id.tower_name  FROM tower id   where   id.tower_pk_id=tower_fk_id limit 0,1)
+F	Allotment	flat	String	-	(SELECT id.flat_name  FROM flat id   where   id.flat_pk_id=flat_fk_id limit 0,1)
+F	Allotment	isDeleted	Integer	is_deleted	-
+F	Allotment	isAllocated	Integer	is_allocated	-
+E	Asset	asset
+F	Asset	description	String	description	-
+F	Asset	assetName	String	asset_name	-
+F	Asset	assetPkId	Integer	asset_Pk_Id	-
+F	Asset	assetCode	String	asset_code	-
+F	Asset	assetUnitType	String	asset_UnitType	-
+F	Asset	isDeleted	int	is_deleted	-
+E	AssetAccount	asset_account
+F	AssetAccount	assetAccountPkId	Integer	asset_account_Pk_Id	-
+F	AssetAccount	assetName	String	asset_name	-
+F	AssetAccount	quantity	String	asset_quantity	-
+F	AssetAccount	assetAmount	String	asset_amount	-
+F	AssetAccount	totalAmount	String	total_amount	-
+F	AssetAccount	complaintFkid	String	complaint_fk_id	-
+E	AssetCategory	asset_category
+F	AssetCategory	assetCategoryPkId	Integer	asset_category_pk_id	-
+F	AssetCategory	assetCategoryName	String	asset_category_name	-
+F	AssetCategory	description	String	description	-
+F	AssetCategory	isDeleted	int	is_deleted	-
+E	AssetCategoryMap	asset_category_map
+F	AssetCategoryMap	compLocPKID	int	asset_category_map_pk_id	-
+F	AssetCategoryMap	assetCategoryFkId	String	asset_category_fk_id	-
+F	AssetCategoryMap	assetFkId	String	asset_fk_id	-
+F	AssetCategoryMap	assetUnitType	String	asset_unit_type	-
+F	AssetCategoryMap	assetQuantity	Integer	asset_quantity	-
+E	CleanDocument	clean_document
+F	CleanDocument	cleanPkId	int	clean_pk_id	-
+F	CleanDocument	empId1	String	emp_id_1	-
+F	CleanDocument	empId2	String	emp_id_2	-
+F	CleanDocument	empId3	String	emp_id_3	-
+F	CleanDocument	createdDate	Date	created_date	-
+F	CleanDocument	empMail1	String	emp_mail_1	-
+F	CleanDocument	empMail2	String	emp_mail_2	-
+F	CleanDocument	empMail3	String	emp_mail_3	-
+F	CleanDocument	filePath	String	file_path	-
+F	CleanDocument	fileName	String	file_name	-
+F	CleanDocument	myEmpId	String	my_emp_id	-
+F	CleanDocument	myEmpMail	String	my_emp_mail	-
+E	CommonConstant	common_constant
+F	CommonConstant	commonConstantId	Integer	common_constant_id	-
+F	CommonConstant	commonConstantName	String	common_constant_name	-
+F	CommonConstant	commonConstantType	String	type	-
+E	Company	company
+F	Company	companyPkId	Integer	company_pk_id	-
+F	Company	description	String	company_desc	-
+F	Company	companyName	String	company_name	-
+F	Company	isDeleted	int	is_Deleted	-
+E	Complaint	complaint
+F	Complaint	complaintPkId	int	complaint_pk_id	-
+F	Complaint	isDeleted	int	-	-
+F	Complaint	remark	String	remark	-
+F	Complaint	comments	String	comments	-
+F	Complaint	complaintDate	String	complaint_date	-
+F	Complaint	complaintSovleDate	String	complaint_solved_date	-
+F	Complaint	complaintFor	String	complaint_for	-
+F	Complaint	complaintBy	String	complaint_by	-
+F	Complaint	accommId	Integer	accomm_fk_id	-
+F	Complaint	subAccommId	Integer	sub_accomm_fk_id	-
+F	Complaint	towerId	Integer	tower_fk_id	-
+F	Complaint	floorId	Integer	floor_fk_id	-
+F	Complaint	flatId	Integer	flat_fk_id	-
+F	Complaint	userFkId	Integer	user_fk_id	-
+F	Complaint	empCode	String	emp_code	-
+F	Complaint	status	int	status	-
+F	Complaint	engineerFkId	Integer	engineer_fk_id	-
+F	Complaint	priorityLevel	Integer	priority_level	-
+F	Complaint	natureComplaint	String	nature_complaint	-
+F	Complaint	complaintStatus	String	complaint_status	-
+F	Complaint	assetCategoryFkId	Integer	asset_category_fk_id	-
+F	Complaint	enggSubCategoryFkId	Integer	eng_sub_category_fk_id	-
+F	Complaint	accomdationName	String	-	(SELECT id.accommodation_name  FROM accommodation id   where   id.accommodation_pk_id=accomm_fk_id limit 0,1)
+F	Complaint	subAccomdationName	String	-	(SELECT id.sub_accommodation_name  FROM sub_accommodation id   where   id.sub_accommodation_pk_id=sub_accomm_fk_id limit 0,1)
+F	Complaint	tower	String	-	(SELECT id.tower_name  FROM tower id   where   id.tower_pk_id=tower_fk_id limit 0,1)
+F	Complaint	floor	String	-	(SELECT id.floor_name  FROM floor id   where   id.floor_pk_id=floor_fk_id limit 0,1)
+F	Complaint	flat	String	-	(SELECT id.flat_name  FROM flat id   where   id.flat_pk_id=flat_fk_id limit 0,1)
+F	Complaint	category	String	-	(SELECT id.asset_category_name  FROM asset_category id   where   id.asset_category_pk_id=asset_category_fk_id limit 0,1)
+F	Complaint	subCategory	String	-	(SELECT id.enggSubCategory_name  FROM enggsubcategory id   where   id.enggSubCategory_pk_id=eng_sub_category_fk_id limit 0,1)
+F	Complaint	engineer	String	-	(SELECT id.engineer_name  FROM engineer id   where   id.engineer_pk_id=engineer_fk_id limit 0,1)
+F	Complaint	priority	String	-	(SELECT id.common_constant_name  FROM common_constant id   where   id.common_constant_id=priority_level limit 0,1)
+F	Complaint	complainStatus	String	-	(SELECT id.common_constant_name  FROM common_constant id   where   id.common_constant_id=complaint_status limit 0,1)
+F	Complaint	status1	String	-	(SELECT id.common_constant_name  FROM common_constant id   where   id.common_constant_id=status limit 0,1)
+F	Complaint	rating1	String	rating1	-
+E	ComplaintDocuments	complaint_documents
+F	ComplaintDocuments	compDocPkId	Integer	comp_doc_pk_id	-
+F	ComplaintDocuments	documentName	String	doc_name	-
+F	ComplaintDocuments	documentPath	String	doc_path	-
+F	ComplaintDocuments	complaintFkId	Integer	complaint_fk_id	-
+E	ComplaintEnggSubCatMap	complaintsubcatmap
+F	ComplaintEnggSubCatMap	comEnggSubCatMapPkId	Integer	comp_engg_subCatMap_pk_id	-
+F	ComplaintEnggSubCatMap	assetCategoryFkId	Integer	asset_category_fk_id	-
+F	ComplaintEnggSubCatMap	enggSubCategoryFkId	Integer	enggSubCategory_fk_id	-
+F	ComplaintEnggSubCatMap	complaintFkId	Integer	complaint_fk_id	-
+E	Department	department
+F	Department	departmentPkId	int	dept_pk_id	-
+F	Department	departmentName	String	dept_name	-
+F	Department	isDeleted	int	is_Deleted	-
+E	Designation	designation
+F	Designation	designationPkId	int	desg_pk_id	-
+F	Designation	designationName	String	desg_name	-
+F	Designation	isDeleted	int	is_Deleted	-
+E	Domain	domain
+F	Domain	domainPkId	Integer	domain_pk_id	-
+F	Domain	domainUrl	String	domain_url	-
+F	Domain	domainName	String	domain_name	-
+F	Domain	imageUrl	String	image_url	-
+E	EnggSubCategory	enggsubcategory
+F	EnggSubCategory	enggSubCategoryPkId	Integer	enggSubCategory_pk_id	-
+F	EnggSubCategory	assetCategoryFkId	Integer	assetCategory_fk_id	-
+F	EnggSubCategory	description	String	enggSubCategory_desc	-
+F	EnggSubCategory	enggSubCategoryName	String	enggSubCategory_name	-
+F	EnggSubCategory	priority	Integer	priority	-
+F	EnggSubCategory	slg	Integer	slg	-
+F	EnggSubCategory	isDeleted	int	is_Deleted	-
+E	EnggSubCatMap	enggsubcat_category_map
+F	EnggSubCatMap	subCatCategoryPKID	int	enggSubCat_category_map_pk_id	-
+F	EnggSubCatMap	assetCategoryFkId	String	asset_category_fk_id	-
+F	EnggSubCatMap	enggSubCategoryFkId	String	enggSubCategory_fk_id	-
+E	Engineer	engineer
+F	Engineer	engineerPkId	Integer	engineer_pk_id	-
+F	Engineer	engineerName	String	engineer_name	-
+F	Engineer	location	String	engineer_loc	-
+F	Engineer	company	String	engineer_comp	-
+F	Engineer	email	String	engineer_email	-
+F	Engineer	designation	String	engineer_desg	-
+F	Engineer	contact	String	engineer_contact	-
+F	Engineer	Department	String	engineer_dept	-
+F	Engineer	isDeleted	int	is_Deleted	-
+E	EngineerHistory	engineer_history
+F	EngineerHistory	engHistoryPkId	Integer	eng_history_pk_id	-
+F	EngineerHistory	compalintId	Integer	complaint_id	-
+F	EngineerHistory	engineerId	Integer	engineer_id	-
+F	EngineerHistory	assignedDate	String	assigned_date	-
+E	Feedback	feedback
+F	Feedback	feedbackPkId	Integer	feedback_pk_id	-
+F	Feedback	rating	String	rating	-
+F	Feedback	createdDate	Date	created_date	-
+F	Feedback	comment	String	comment	-
+F	Feedback	docPath	String	doc_path	-
+F	Feedback	complaintFkId	Integer	complaint_fk_id	-
+E	Flat	flat
+F	Flat	description	String	description	-
+F	Flat	flatName	String	flat_name	-
+F	Flat	flatPkId	Integer	flat_pk_id	-
+F	Flat	isBooked	Integer	isBooked	-
+F	Flat	buildupArea	String	buildup_area	-
+F	Flat	rent	String	rent	-
+F	Flat	construction	String	year_costruction	-
+F	Flat	doneconst	String	costruction_done	-
+F	Flat	incharge	String	incharge_civil	-
+F	Flat	flatImagePath	String	flat_image_path	-
+F	Flat	flatFileName	String	flat_file_name	-
+F	Flat	isDeleted	int	-	-
+E	FlatAssetMap	flat_asset_map
+F	FlatAssetMap	flatAssetMapPkId	int	flat_asset_map_pk_id	-
+F	FlatAssetMap	assetFkId	String	asset_fk_id	-
+F	FlatAssetMap	assetCatFkId	String	asset_cat_fk_id	-
+F	FlatAssetMap	flatFkId	String	flat_fk_id	-
+F	FlatAssetMap	assetQuantity	String	asset_quantity	-
+E	Floor	floor
+F	Floor	floorName	String	floor_name	-
+F	Floor	floorPkId	Integer	floor_pk_id	-
+F	Floor	description	String	description	-
+F	Floor	isDeleted	int	-	-
+E	FloorFlatMap	floor_flat_map
+F	FloorFlatMap	floorFlatMapPkId	int	floor_flat_map_pk_id	-
+F	FloorFlatMap	floorFkId	String	floor_fk_id	-
+F	FloorFlatMap	flatFkId	String	flat_fk_id	-
+E	GlobalUser	global_user
+F	GlobalUser	userId	int	user_pk_id	-
+F	GlobalUser	username	String	user_id	-
+F	GlobalUser	name	String	first_name	-
+F	GlobalUser	lastName	String	last_name	-
+F	GlobalUser	password	String	password	-
+F	GlobalUser	empCode	String	emp_code	-
+F	GlobalUser	globalId	String	global_id	-
+F	GlobalUser	DOJ	String	DOJ	-
+F	GlobalUser	DOG	String	DOG	-
+F	GlobalUser	gender	String	gender	-
+F	GlobalUser	maritalStatus	String	marital_status	-
+F	GlobalUser	mobile	String	mobile	-
+F	GlobalUser	mailOTP	String	mail_otp	-
+F	GlobalUser	phone	String	phone	-
+F	GlobalUser	extNo	String	ext_no	-
+F	GlobalUser	hodName	String	hod_name	-
+F	GlobalUser	hodEmail	String	hod_emailId	-
+F	GlobalUser	departmentId	String	department_fk_id	-
+F	GlobalUser	designationId	String	designation_fk_id	-
+F	GlobalUser	companyId	String	company_fk_id	-
+F	GlobalUser	locationName	String	location_name	-
+F	GlobalUser	spouseMobile	String	spouse_mobile	-
+F	GlobalUser	flag	String	flag	-
+F	GlobalUser	createdDate	Date	created_date	-
+F	GlobalUser	createdBy	String	created_by	-
+F	GlobalUser	modifyDate	Date	modify_date	-
+F	GlobalUser	modifyBy	String	modify_by	-
+F	GlobalUser	imagePath	String	image_path	-
+F	GlobalUser	isDeleted	int	is_deleted	-
+F	GlobalUser	userStatus	Integer	user_status	-
+E	HelpDeskCategoryMapper	helpdesk_cat_mapper
+F	HelpDeskCategoryMapper	helpdeskCatMapperPkId	int	helpdesk_cat_mapper_pk_id	-
+F	HelpDeskCategoryMapper	assetCategoryFkId	Integer	asset_category_fk_id	-
+F	HelpDeskCategoryMapper	userId	Integer	user_fk_id	-
+E	HelpdeskTask	helpdesk_task
+F	HelpdeskTask	helpdeskTaskPkId	int	helpdesk_pk_id	-
+F	HelpdeskTask	taskId	Integer	task_fk_id	-
+F	HelpdeskTask	userId	Integer	user_fk_id	-
+E	Location	location
+F	Location	locationPkId	Integer	location_pk_id	-
+F	Location	locationName	String	location_name	-
+F	Location	description	String	location_desc	-
+F	Location	isDeleted	int	is_Deleted	-
+E	MapLocationCompany	map_location_company
+F	MapLocationCompany	locationCompanyPKID	int	location_company_pk_id	-
+F	MapLocationCompany	companyId	String	company_fk_id	-
+F	MapLocationCompany	locationId	String	location_fk_id	-
+E	MobileUser	mobile_otp
+F	MobileUser	mobileUserPkId	Integer	mobile_user_pk_id	-
+F	MobileUser	mobUserId	String	mobile_User_pin	-
+F	MobileUser	userId	Integer	user_fk_id	-
+F	MobileUser	otpCreatedDate	Date	-	-
+F	MobileUser	mobileNo	String	mobile_no	-
+E	News	news
+F	News	newsPkId	int	news_pk_id	-
+F	News	newsTitle	String	news_title	-
+F	News	newsDescription	String	news_desc	-
+F	News	isDeleted	int	is_deleted	-
+F	News	newsfileName	String	news_file_name	-
+F	News	newsLink	String	news_link	-
+F	News	newsPriority	String	news_priority	-
+F	News	newsPostDate	String	news_post_date	-
+F	News	newsPublishDate	String	news_publish_date	-
+F	News	newsPath	String	news_path	-
+E	QuaterDesginationMapping	quater_desgination_mapping
+F	QuaterDesginationMapping	pkId	Integer	pk_id	-
+F	QuaterDesginationMapping	isDeleted	int	is_deleted	-
+F	QuaterDesginationMapping	accommodationName	String	accommodation_name	-
+F	QuaterDesginationMapping	designation	String	designation	-
+E	RequestDocuments	request_documents
+F	RequestDocuments	reqDocPkId	Integer	req_doc_pk_id	-
+F	RequestDocuments	documentName	String	doc_name	-
+F	RequestDocuments	documentPath	String	doc_path	-
+F	RequestDocuments	requestFkId	Integer	request_fk_id	-
+E	Role	role
+F	Role	roleId	int	role_pk_id	-
+F	Role	roleName	String	role_name	-
+E	ShiftReqDocuments	shift_req_documents
+F	ShiftReqDocuments	shiftReqDocPkId	Integer	shift_req_doc_pk_id	-
+F	ShiftReqDocuments	documentName	String	doc_name	-
+F	ShiftReqDocuments	documentPath	String	doc_path	-
+F	ShiftReqDocuments	shiftRequestFkId	Integer	shift_request_fk_id	-
+E	ShiftRequest	shift_request
+F	ShiftRequest	shiftReqPkId	int	shift_req_pk_id	-
+F	ShiftRequest	isDeleted	int	-	-
+F	ShiftRequest	noYears	String	no_of_years	-
+F	ShiftRequest	shiftReqDate	String	shift_req_date	-
+F	ShiftRequest	shiftReqBy	String	shift_req_by	-
+F	ShiftRequest	shiftReqByName	String	-	(SELECT c.name FROM user c where c.user_id=shift_req_by  limit 0,1)
+F	ShiftRequest	shiftReqByMobile	String	-	(SELECT c.mobile FROM user c where c.user_id=shift_req_by  limit 0,1)
+F	ShiftRequest	status	int	status	-
+F	ShiftRequest	nearByAddr	String	nearBy_addr	-
+F	ShiftRequest	reasonForChange	String	reason_for_change	-
+F	ShiftRequest	quarterNo	String	quarter_no	-
+F	ShiftRequest	quarterType	String	quarter_type	-
+F	ShiftRequest	empCode	String	emp_code	-
+F	ShiftRequest	DOA	String	DOA	-
+F	ShiftRequest	hodName	String	hod_name	-
+F	ShiftRequest	reason	String	reason	-
+F	ShiftRequest	typesOfQuater	String	types_of_quater	-
+F	ShiftRequest	statusName1	String	-	(SELECT id.common_constant_name  FROM common_constant id   where   id.common_constant_id=status limit 0,1)
+E	SubAccommodation	sub_accommodation
+F	SubAccommodation	subAccommodationPkId	Integer	sub_accommodation_pk_id	-
+F	SubAccommodation	subAccommodationName	String	sub_accommodation_name	-
+F	SubAccommodation	description	String	description	-
+F	SubAccommodation	isDeleted	int	is_deleted	-
+E	SubAccoTowerMap	sub_acco_tower_map
+F	SubAccoTowerMap	subAccoTowerMapPkId	int	sub_acco_tower_map_pk_id	-
+F	SubAccoTowerMap	subAccommodationFkId	String	sub_accommodation_fk_id	-
+F	SubAccoTowerMap	towerFkId	String	tower_fk_id	-
+E	Tower	tower
+F	Tower	isDeleted	int	-	-
+F	Tower	description	String	description	-
+F	Tower	towerName	String	tower_name	-
+F	Tower	towerPkId	Integer	tower_pk_id	-
+E	TowerFloorMap	tower_floor_map
+F	TowerFloorMap	towerFloorMapPkId	int	tower_floor_map_pk_id	-
+F	TowerFloorMap	towerFkId	String	tower_fk_id	-
+F	TowerFloorMap	floorFkId	String	floor_fk_id	-
+E	User	user
+F	User	userId	int	user_pk_id	-
+F	User	username	String	user_id	-
+F	User	name	String	first_name	-
+F	User	lastName	String	last_name	-
+F	User	password	String	password	-
+F	User	empCode	String	emp_code	-
+F	User	DOJ	String	DOJ	-
+F	User	DOG	String	DOG	-
+F	User	gender	String	gender	-
+F	User	maritalStatus	String	marital_status	-
+F	User	mobile	String	mobile	-
+F	User	mailOTP	String	mail_otp	-
+F	User	phone	String	phone	-
+F	User	extNo	String	ext_no	-
+F	User	hodName	String	hod_name	-
+F	User	hodEmail	String	hod_emailId	-
+F	User	departmentId	String	department_fk_id	-
+F	User	designationId	String	designation_fk_id	-
+F	User	companyId	String	company_fk_id	-
+F	User	locationId	String	location_fk_id	-
+F	User	spouseMobile	String	spouse_mobile	-
+F	User	flag	String	flag	-
+F	User	createdDate	Date	created_date	-
+F	User	createdBy	String	created_by	-
+F	User	modifyDate	Date	modify_date	-
+F	User	modifyBy	String	modify_by	-
+F	User	imagePath	String	image_path	-
+F	User	isDeleted	int	is_deleted	-
+F	User	userStatus	Integer	user_status	-
+F	User	signature	String	-	-
+F	User	photo	String	-	-
+E	UserRole	user_roles
+F	UserRole	userRoleId	int	user_role_pk_id	-
+F	UserRole	roleId	int	role_fk_id	-
+F	UserRole	userId	String	user_fk_id	-

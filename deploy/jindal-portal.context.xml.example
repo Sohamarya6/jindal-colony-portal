@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tomcat context for the portal: the pooled database connection (JNDI name jdbc/portal).
+  Installed by deploy-tomcat9.ps1 as  <CATALINA_BASE>\conf\Catalina\localhost\jindal-portal.xml
+  from .secrets\jindal-portal.xml (git-ignored), readable only by Administrators, SYSTEM and the Tomcat service.
+  Copy this file to .secrets\jindal-portal.xml and fill in the password of the limited DB user
+  (sql/2026-12-07-limited-db-user.sql). Never put root here.
+  Needs the MySQL driver jar in <CATALINA_HOME>\lib (the deploy script copies it).
+-->
+<Context>
+    <Resource name="jdbc/portal" auth="Container" type="javax.sql.DataSource"
+              driverClassName="com.mysql.cj.jdbc.Driver"
+              url="jdbc:mysql://127.0.0.1:3306/cmpdb_anguldb?useSSL=false&amp;serverTimezone=Asia/Kolkata&amp;allowPublicKeyRetrieval=true"
+              username="jindal_portal"
+              password="CHANGE_ME"
+              initialSize="2" minIdle="2" maxIdle="10" maxTotal="20" maxWaitMillis="10000"
+              validationQuery="SELECT 1" validationQueryTimeout="5" testOnBorrow="true"
+              timeBetweenEvictionRunsMillis="60000" minEvictableIdleTimeMillis="300000"
+              removeAbandonedOnBorrow="true" removeAbandonedTimeout="300" logAbandoned="true"
+              closeMethod="close"/>
+</Context>
